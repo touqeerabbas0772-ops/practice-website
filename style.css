@@ -1,0 +1,337 @@
+/* =========================
+   Global Reset
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   ANIMATION 1 — fadeSlideDown
+   Used on: Header
+   What it does: slides in from top + fades in
+========================= */
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    text-align: center;
+    padding: 70px 20px 50px;
+    background: #111;
+    /* Apply the animation */
+    animation: fadeSlideDown 1.2s ease forwards;
+}
+
+header h1 {
+    font-size: 40px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #888;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   ANIMATION 2 — expandWidth
+   Used on: header decorative line
+   What it does: line grows from 0 to full width
+========================= */
+@keyframes expandWidth {
+    from { width: 0; }
+    to   { width: 120px; }
+}
+
+.header-line {
+    margin: 24px auto 0;
+    height: 2px;
+    background: white;
+    /* Start at 0, animate to 120px */
+    animation: expandWidth 1.5s ease forwards;
+    animation-delay: 0.8s;
+    width: 0; /* start state */
+}
+
+
+/* =========================
+   Navigation Bar
+========================= */
+nav {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+    /* ANIMATION 3 — color transition on hover */
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #aaa;
+}
+
+/* ANIMATION 3 — underlineSlide
+   What it does: underline slides in from left on hover */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: white;
+    /* transition acts as the animation here */
+    transition: width 0.4s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================
+   Sections Layout
+========================= */
+
+/* ANIMATION 4 — scrollFadeUp
+   Used on: every .section
+   What it does: fades in + slides up when scrolled into view
+   Uses CSS Scroll-Driven Animations (no JavaScript!) */
+@keyframes scrollFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(70px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 80px 10%;
+    border-bottom: 1px solid #222;
+
+    /* Hook animation to scroll position */
+    animation: scrollFadeUp 0.9s ease forwards;
+    animation-timeline: view();           /* trigger when element enters viewport */
+    animation-range: entry 0% entry 40%; /* play during first 40% of entry */
+
+    /* Start hidden */
+    opacity: 0;
+}
+
+/* Alternate layout for even sections */
+.section:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+
+/* =========================
+   Images — base style
+========================= */
+.section img {
+    width: 400px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: block;
+}
+
+
+/* =========================
+   ANIMATION 5 — float
+   Used on: section 1 image
+   What it does: image gently bobs up and down forever
+========================= */
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-18px); }
+    100% { transform: translateY(0px); }
+}
+
+img.float {
+    animation: float 4s ease-in-out infinite;
+}
+
+
+/* =========================
+   ANIMATION 6 — shine sweep on hover
+   Used on: section 2 image
+   What it does: a white light sweeps across the image on hover
+========================= */
+img.shine {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+img.shine:hover {
+    transform: scale(1.05);
+}
+
+/* The shine is a pseudo-element on the wrapper,
+   but since <img> can't have ::after, we use a filter trick */
+img.shine {
+    /* clip to rounded corners */
+    -webkit-mask-image: radial-gradient(white, white);
+}
+
+/* We fake the shine with a CSS filter animation on hover */
+@keyframes shinePass {
+    0%   { filter: brightness(1) contrast(1); }
+    40%  { filter: brightness(1.5) contrast(1.1); }
+    100% { filter: brightness(1) contrast(1); }
+}
+
+img.shine:hover {
+    animation: shinePass 0.6s ease forwards;
+}
+
+
+/* =========================
+   ANIMATION 7 — zoom + slight rotate on hover
+   Used on: section 3 & 5 image
+   What it does: image scales up and slightly tilts
+========================= */
+img.zoom-rotate {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+img.zoom-rotate:hover {
+    transform: scale(1.08) rotate(2deg);
+}
+
+
+/* =========================
+   ANIMATION 8 — shake on hover
+   Used on: section 4 image
+   What it does: image quickly shakes left and right
+========================= */
+@keyframes shake {
+    0%   { transform: translateX(0); }
+    15%  { transform: translateX(-8px) rotate(-1deg); }
+    30%  { transform: translateX(8px)  rotate(1deg); }
+    45%  { transform: translateX(-6px) rotate(-1deg); }
+    60%  { transform: translateX(6px)  rotate(1deg); }
+    75%  { transform: translateX(-3px); }
+    90%  { transform: translateX(3px); }
+    100% { transform: translateX(0); }
+}
+
+img.shake:hover {
+    animation: shake 0.6s ease;
+}
+
+
+/* =========================
+   Text
+========================= */
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   ANIMATION 9 — pulseGlow
+   Used on: button (loops forever)
+   What it does: button softly glows in and out
+========================= */
+@keyframes pulseGlow {
+    0%   { box-shadow: 0 0 0px rgba(255,255,255,0); }
+    50%  { box-shadow: 0 0 18px rgba(255,255,255,0.4); }
+    100% { box-shadow: 0 0 0px rgba(255,255,255,0); }
+}
+
+/* ANIMATION 10 — colorFlip on hover
+   What it does: background and text color invert smoothly */
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+
+    /* Looping pulse glow */
+    animation: pulseGlow 2s ease-in-out infinite;
+
+    /* Smooth color flip transition */
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    /* Stop pulse on hover and apply strong glow */
+    animation: none;
+    box-shadow: 0 0 25px white;
+}
+
+
+/* =========================
+   Footer
+========================= */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .section,
+    .section:nth-child(even) {
+        flex-direction: column;
+        padding: 50px 5%;
+    }
+
+    .section img {
+        width: 100%;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
